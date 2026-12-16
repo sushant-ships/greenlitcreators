@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenlit Creators</title>
+<meta name="description" content="Greenlit Creators arranges YouTube sponsorships between AI, SaaS and developer tool companies and the creators who teach that audience.">
+<meta name="theme-color" content="#1F7A4D">
+<meta property="og:title" content="Greenlit Creators">
+<meta property="og:description" content="YouTube sponsorships for AI, SaaS and developer tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://greenlitcreators.com/">
+<meta property="og:image" content="https://greenlitcreators.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://greenlitcreators.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='209 182 836 836'%3E%3Cg fill='%231F7A4D'%3E%3Cpath d='M984 424A398 398 0 1 0 1024.7 585H885L767 703H865.7A260 260 0 1 1 818.4 424Z'/%3E%3Cpath d='M620 771L450 601L527.8 523.2L620 615.4L757.4 478H913Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout idea: a green-lit stage holding one video player; everything below it is quiet paper. */
+:root{
+  color-scheme:light;
+  --green:#1F7A4D; --deep:#0D3322; --ink:#12271C; --paper:#F2F7F3; --mint:#BDEBCF; --muted:#4C6456; --line:#CBDCD1;
+  --display:"Funnel Display","Avenir Next","Segoe UI",sans-serif;
+  --body:"Funnel Sans","Avenir Next","Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Consolas,monospace;
+  --gutter:clamp(1.25rem,5vw,4.5rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:78rem;margin:0 auto;padding-inline:var(--gutter)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;color:var(--ink);padding:.5rem 1rem;z-index:5}
+
+/* stage */
+.stage{background:var(--green);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.4rem}
+.mark{display:flex;align-items:center;gap:.65rem;font:600 1.15rem/1 var(--display);text-decoration:none}
+.mark svg{width:2rem;height:2rem;flex:none}
+.nav ul{display:flex;gap:1.75rem}
+.nav ul a{text-decoration:none;font-weight:500;padding-block:.5rem}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:.3em}
+.open{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:1.5rem 3.5rem;align-items:end;padding-block:clamp(2rem,5vw,4rem) clamp(2rem,4vw,3rem)}
+h1{font-weight:600;font-size:clamp(2.5rem,6.1vw,5rem);line-height:1;letter-spacing:-.03em}
+.open p{font-size:1.15rem;max-width:34ch}
+.btn{display:inline-block;background:#fff;color:var(--deep);font:600 1rem/1 var(--body);padding:1rem 1.35rem;border:0;border-radius:.4rem;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--mint)}
+.open .btn{margin-top:1.4rem}
+
+/* player */
+.player{background:var(--deep);border-radius:.9rem .9rem 0 0;overflow:hidden}
+.screen{position:relative;height:clamp(15rem,36vw,27rem);display:flex;gap:1rem;padding:clamp(1rem,2.4vw,2rem);padding-bottom:1rem}
+.pane{border-radius:.5rem;overflow:hidden;min-width:0}
+.code{flex:1 1 0;background:#0A2519;padding:clamp(.9rem,2vw,1.6rem);font:400 clamp(.72rem,1.25vw,.98rem)/1.85 var(--mono);color:#9DBDAC;white-space:pre;transition:flex-grow .45s ease,opacity .3s}
+.code b{font-weight:500;color:#fff}.code i{font-style:normal;color:var(--mint)}
+.product{flex:0 0 0;width:0;background:var(--mint);color:var(--deep);opacity:0;transition:flex-grow .45s ease,opacity .3s;display:flex;flex-direction:column;justify-content:space-between}
+.product div{padding:clamp(.9rem,2vw,1.6rem)}
+.product strong{display:block;font:600 clamp(1.2rem,2.7vw,2.2rem)/1.05 var(--display);letter-spacing:-.02em}
+.product span{display:block;margin-top:.6rem;font-size:.95rem;line-height:1.4}
+.product svg{align-self:flex-end;width:45%;max-width:9rem;margin:0 1rem 1rem}
+.lower{position:absolute;left:clamp(1.8rem,4vw,3.4rem);bottom:clamp(1.8rem,3.5vw,3rem);background:var(--mint);color:var(--deep);font-weight:600;padding:.7rem 1rem;border-radius:.35rem;opacity:0;transition:opacity .3s}
+[data-format=mention] .lower{opacity:1}
+[data-format=integration] .product{flex:1.05 1 0;opacity:1}
+[data-format=dedicated] .product{flex:3.2 1 0;opacity:1}
+[data-format=dedicated] .code{opacity:.75}
+.bar{padding:0 clamp(1rem,2.4vw,2rem) 1.1rem}
+.track{position:relative;height:.7rem;border-radius:.35rem;background:#2C5A44}
+.seg{position:absolute;inset-block:0;left:10%;width:6.25%;background:var(--mint);border-radius:.35rem;transition:left .45s ease,width .45s ease}
+.times{display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;font:400 .85rem/1.4 var(--mono);color:#B9D3C5}
+.times b{font-weight:500;color:var(--mint)}
+.formats{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.formats .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem 3rem;align-items:center;padding-block:1.5rem}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem}
+.pick button{font:600 1rem/1 var(--body);color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:.4rem;padding:.85rem 1.1rem;cursor:pointer}
+.pick button:hover{border-color:var(--green)}
+.pick button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.formats p{max-width:62ch;min-height:3.2em;display:flex;align-items:center}
+
+/* paper */
+section{padding-block:clamp(4rem,9vw,7.5rem)}
+h2{font-weight:600;font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.06;letter-spacing:-.025em;max-width:19ch}
+h3{font-weight:600;font-size:1.35rem;line-height:1.25;letter-spacing:-.01em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:3rem;border-top:3px solid var(--line)}
+.steps li{position:relative;padding:1.75rem 1.75rem 0 0}
+.steps li::before{content:"";position:absolute;top:-.6rem;left:0;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--paper);border:3px solid var(--line)}
+.steps .go::before{background:var(--green);border-color:var(--green)}
+.steps .go::after{content:"";position:absolute;top:-3px;left:0;right:0;height:3px;background:var(--green)}
+.steps p{margin-top:.6rem;color:var(--muted)}
+.steps .go h3{color:var(--green)}
+.sides{background:#fff;border-block:1px solid var(--line)}
+.sides .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem clamp(2.5rem,7vw,7rem)}
+.sides ul{margin-top:2rem}
+.sides li{padding-block:1.1rem;border-top:1px solid var(--line)}
+.sides li p{color:var(--muted);margin-top:.2rem}
+.sides li strong{font-weight:600;font-size:1.1rem}
+.sides a{display:inline-block;margin-top:1.4rem;color:var(--green);font-weight:600;text-underline-offset:.25em}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2.5rem 5rem}
+.faq dl{display:grid;gap:2.1rem}
+.faq dt{font:600 1.3rem/1.3 var(--display);letter-spacing:-.01em}
+.faq dd{margin-top:.4rem;max-width:62ch;color:var(--muted)}
+.end{background:var(--deep);color:#fff}
+.end h2{max-width:none}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:1.75rem}
+.mail a{font:500 clamp(1.15rem,3.6vw,2.4rem)/1.2 var(--display);letter-spacing:-.02em;color:var(--mint);text-underline-offset:.2em;text-decoration-thickness:2px;overflow-wrap:anywhere}
+.tell{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 4rem;margin-top:3rem;max-width:56rem}
+.tell p{color:#C3DACD}.tell strong{color:#fff;display:block}
+footer{position:relative;margin-top:-1px;background:var(--deep);color:#B9D3C5;font-size:.95rem}
+footer .wrap::before{content:"";flex:1 0 100%;height:1px;background:#2C5A44;margin-bottom:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.5rem 2rem}
+@media(max-width:860px){
+  .open,.formats .wrap,.sides .wrap,.faq,.tell{grid-template-columns:minmax(0,1fr)}
+  .open p{max-width:46ch}
+  .steps{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--line);margin-left:.5rem;gap:2rem}
+  .steps li{padding:0 0 0 1.75rem}
+  .steps li::before{top:.3rem;left:calc(-.525rem - 2px)}
+  .steps .go::after{top:0;bottom:-2rem;left:-3px;right:auto;width:3px;height:auto}
+}
+@media(max-width:560px){
+  .nav ul{display:none}
+  .screen{height:21rem;gap:.6rem}
+  [data-format=integration] .screen,[data-format=dedicated] .screen{flex-direction:column}
+  .product{width:auto}
+  .product svg{display:none}
+  .pick{display:grid;grid-template-columns:repeat(3,1fr)}
+  .pick button{padding:.85rem .3rem;font-size:.95rem}
+  .formats p{min-height:6.5em;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="stage">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="mark" href="#top" id="top"><svg viewBox="209 182 836 836" fill="#fff" aria-hidden="true"><path d="M984 424A398 398 0 1 0 1024.7 585H885L767 703H865.7A260 260 0 1 1 818.4 424Z"/><path d="M620 771L450 601L527.8 523.2L620 615.4L757.4 478H913Z"/></svg>Greenlit Creators</a>
+      <ul><li><a href="#brands">For brands</a></li><li><a href="#creators">For creators</a></li><li><a href="#contact">Contact</a></li></ul>
+    </nav>
+    <div class="open">
+      <h1>Put your software in front of people who build with it.</h1>
+      <div>
+        <p>Greenlit Creators arranges YouTube sponsorships between AI, SaaS and developer tool companies and the creators who teach that audience.</p>
+        <a class="btn" href="#contact">Start with an email</a>
+      </div>
+    </div>
+    <figure class="player" id="player" data-format="integration" aria-label="Example video showing where a sponsor appears">
+      <div class="screen" aria-hidden="true">
+        <div class="pane code"><b>agent.py</b>
+
+<i>from</i> tools <i>import</i> search, summarize
+
+<i>def</i> <b>run</b>(question):
+    pages = search(question)
+    notes = summarize(pages)
+    <i>return</i> notes
+
+<i>print</i>(run("what changed?"))</div>
+        <div class="pane product"><div><strong>Your product</strong><span id="inframe">Used on screen, in the creator's own words.</span></div>
+          <svg viewBox="209 182 836 836" fill="#1F7A4D"><path d="M984 424A398 398 0 1 0 1024.7 585H885L767 703H865.7A260 260 0 1 1 818.4 424Z"/><path d="M620 771L450 601L527.8 523.2L620 615.4L757.4 478H913Z"/></svg></div>
+        <div class="lower">This video is sponsored by your product</div>
+      </div>
+      <div class="bar">
+        <div class="track"><div class="seg" id="seg"></div></div>
+        <div class="times"><span>0:00</span><b id="when">Sponsored 2:00 to 3:15</b><span>20:00</span></div>
+      </div>
+    </figure>
+  </div>
+</header>
+<div class="formats">
+  <div class="wrap">
+    <div class="pick" role="group" aria-label="Sponsorship type">
+      <button type="button" data-f="mention" aria-pressed="false">Mention</button>
+      <button type="button" data-f="integration" aria-pressed="true">Integration</button>
+      <button type="button" data-f="dedicated" aria-pressed="false">Dedicated</button>
+    </div>
+    <p id="about" aria-live="polite">A 60 to 90 second segment inside a regular video. The creator shows the product working, with your link in the description.</p>
+  </div>
+</div>
+
+<main id="main">
+  <section>
+    <div class="wrap">
+      <h2>Nothing goes live until both sides say yes</h2>
+      <ol class="steps">
+        <li><h3>Brief</h3><p>You send the product, who it's for and a budget range.</p></li>
+        <li><h3>Shortlist</h3><p>You get channels that fit, with recent view counts and past sponsors.</p></li>
+        <li class="go"><h3>Greenlight</h3><p>The creator agrees to the brand, you agree to the creator, and price and dates go in writing.</p></li>
+        <li><h3>Live</h3><p>The creator makes the video and discloses the sponsorship. You get the link.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sides">
+    <div class="wrap">
+      <div id="brands">
+        <h2>For brands</h2>
+        <ul>
+          <li><strong>One niche</strong><p>AI tools, B2B software and developer tools. Nothing else.</p></li>
+          <li><strong>Channels chosen on recent views</strong><p>Subscriber counts can be years old, so the last few uploads count for more.</p></li>
+          <li><strong>The full price up front</strong><p>You see what it costs before you agree to anything.</p></li>
+          <li><strong>One person to email</strong><p>The same person handles the brief, the creator and the dates.</p></li>
+        </ul>
+        <a href="mailto:sushant@greenlitcreators.com?subject=Sponsoring%20a%20creator">Email about a campaign</a>
+      </div>
+      <div id="creators">
+        <h2>For creators</h2>
+        <ul>
+          <li><strong>No exclusivity</strong><p>Keep your other agencies and your own deals.</p></li>
+          <li><strong>You approve every brand</strong><p>You hear the name before the brand hears yours.</p></li>
+          <li><strong>No cost to join</strong><p>Greenlit earns only when a deal pays.</p></li>
+          <li><strong>Your accounts stay yours</strong><p>No logins, and no sign-ups in your name.</p></li>
+        </ul>
+        <a href="mailto:sushant@greenlitcreators.com?subject=Sponsors%20for%20my%20channel">Email about your channel</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <h2>Fair questions</h2>
+      <dl>
+        <div><dt>Who runs this?</dt><dd>I do. I'm Sushant Sharma, and Greenlit Creators is a one-person agency. When you email, I'm the one who answers.</dd></div>
+        <div><dt>Where are the case studies?</dt><dd>There aren't any yet. Greenlit started in late 2026, and I'd rather leave the space empty than fill it with borrowed logos. Results will go here once a brand and a creator agree to share them.</dd></div>
+        <div><dt>What size are the channels?</dt><dd>Mostly 10,000 to 200,000 subscribers: people who publish tutorials, tool reviews and builds for developers and people who use AI at work.</dd></div>
+        <div><dt>What does a sponsorship cost?</dt><dd>Each creator sets their own rate, and it depends on the format and their usual views. Send a budget range and I'll tell you what it can realistically buy.</dd></div>
+        <div><dt>Do we need a call?</dt><dd>No. Everything can be done by email, so both sides have it in writing.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="end" id="contact">
+    <div class="wrap">
+      <h2>Tell me what you're working on</h2>
+      <div class="mail"><a href="mailto:sushant@greenlitcreators.com">sushant@greenlitcreators.com</a><button class="btn" type="button" id="copy">Copy address</button></div>
+      <div class="tell">
+        <p><strong>Brands</strong>Send a link to the product, who it's for and a rough budget.</p>
+        <p><strong>Creators</strong>Send a link to your channel, your rates and any brands you won't work with.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Greenlit Creators</span><span>YouTube sponsorships for AI, SaaS and developer tools</span></div></footer>
+<script>
+(function(){
+  var F={
+    mention:{l:3.75,w:2.5,t:'Sponsored 0:45 to 1:15',d:'About 30 seconds near the start. The creator says what the product does and points to your link in the description.',i:''},
+    integration:{l:10,w:6.25,t:'Sponsored 2:00 to 3:15',d:'A 60 to 90 second segment inside a regular video. The creator shows the product working, with your link in the description.',i:"Used on screen, in the creator's own words."},
+    dedicated:{l:0,w:100,t:'Sponsored 0:00 to 20:00',d:'The whole video is about your product: a full build, walkthrough or review, disclosed as sponsored.',i:'The subject of the whole video.'}
+  };
+  var $=function(i){return document.getElementById(i)},btns=document.querySelectorAll('.pick button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=F[b.dataset.f];
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    $('player').dataset.format=b.dataset.f;
+    $('seg').style.left=f.l+'%';$('seg').style.width=f.w+'%';
+    $('when').textContent=f.t;$('about').textContent=f.d;if(f.i)$('inframe').textContent=f.i;
+  })});
+  $('copy').addEventListener('click',function(){
+    var b=this,done=function(t){b.textContent=t;setTimeout(function(){b.textContent='Copy address'},2000)};
+    try{navigator.clipboard.writeText('sushant@greenlitcreators.com').then(function(){done('Copied')},function(){done('Select and copy it')})}catch(e){done('Select and copy it')}
+  });
+})();
+</script>
+</body>
+</html>
