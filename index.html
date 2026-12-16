@@ -64,16 +64,28 @@ h1{font-weight:600;font-size:clamp(2.5rem,6.1vw,5rem);line-height:1;letter-spaci
 .product div{padding:clamp(.9rem,2vw,1.6rem)}
 .product strong{display:block;font:600 clamp(1.2rem,2.7vw,2.2rem)/1.05 var(--display);letter-spacing:-.02em}
 .product span{display:block;margin-top:.6rem;font-size:.95rem;line-height:1.4}
-.product svg{align-self:flex-end;width:45%;max-width:9rem;margin:0 1rem 1rem}
-.lower{position:absolute;left:clamp(1.8rem,4vw,3.4rem);bottom:clamp(1.8rem,3.5vw,3rem);background:var(--mint);color:var(--deep);font-weight:600;padding:.7rem 1rem;border-radius:.35rem;opacity:0;transition:opacity .3s}
+.product em{display:inline-block;font:600 .85rem/1 var(--body);background:var(--green);color:#fff;padding:.45rem .6rem;border-radius:.3rem;margin-bottom:1rem}
+.lead,.title strong{text-wrap:balance}
+.lead{font:600 1.2rem/1.3 var(--display);margin-bottom:1rem}
+.title{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem 1.5rem;flex-wrap:wrap;padding:1.1rem clamp(1rem,2.4vw,2rem) 0}
+.title strong{font:600 clamp(1.05rem,2vw,1.4rem)/1.25 var(--display)}
+.title span{color:#B9D3C5;font-size:.95rem}
+.cam{position:absolute;right:calc(clamp(1rem,2.4vw,2rem) + .9rem);bottom:1.9rem;width:clamp(6.5rem,15vw,11rem);aspect-ratio:4/3;background:var(--green);border:3px solid #fff;border-radius:.5rem;overflow:hidden}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--mint)}
+.cam span{position:absolute;left:.4rem;top:.4rem;background:var(--deep);color:#fff;font-size:.8rem;line-height:1;padding:.3rem .4rem;border-radius:.25rem}
+.row{display:flex;align-items:center;gap:.9rem}
+.play{width:1.5rem;height:1.5rem;fill:#fff;flex:none}
+.row .track{flex:1}
+.lower{position:absolute;right:calc(clamp(6.5rem,15vw,11rem) + clamp(1rem,2.4vw,2rem) + 2rem);bottom:1.9rem;background:var(--mint);color:var(--deep);font-weight:600;padding:.7rem 1rem;border-radius:.35rem;opacity:0;transition:opacity .3s}
 [data-format=mention] .lower{opacity:1}
+[data-format=mention] .product{display:none}
 [data-format=integration] .product{flex:1.05 1 0;opacity:1}
 [data-format=dedicated] .product{flex:3.2 1 0;opacity:1}
 [data-format=dedicated] .code{opacity:.75}
 .bar{padding:0 clamp(1rem,2.4vw,2rem) 1.1rem}
 .track{position:relative;height:.7rem;border-radius:.35rem;background:#2C5A44}
 .seg{position:absolute;inset-block:0;left:10%;width:6.25%;background:var(--mint);border-radius:.35rem;transition:left .45s ease,width .45s ease}
-.times{display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;font:400 .85rem/1.4 var(--mono);color:#B9D3C5}
+.times{padding-left:2.4rem;display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;font:400 .85rem/1.4 var(--mono);color:#B9D3C5}
 .times b{font-weight:500;color:var(--mint)}
 .formats{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
 .formats .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem 3rem;align-items:center;padding-block:1.5rem}
@@ -127,7 +139,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   .screen{height:21rem;gap:.6rem}
   [data-format=integration] .screen,[data-format=dedicated] .screen{flex-direction:column}
   .product{width:auto}
-  .product svg{display:none}
+  .cam{width:5.5rem;right:1.6rem;bottom:1.6rem}
+  .cam span{display:none}
+  .times{padding-left:0;gap:.5rem;font-size:.78rem}
+  .product em{margin-bottom:.6rem}
+  .product span{padding-right:5.5rem}
+  .lower{right:8rem;left:1.6rem;bottom:1.6rem}
   .pick{display:grid;grid-template-columns:repeat(3,1fr)}
   .pick button{padding:.85rem .3rem;font-size:.95rem}
   .formats p{min-height:6.5em;align-items:flex-start}
@@ -150,7 +167,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <a class="btn" href="#contact">Start with an email</a>
       </div>
     </div>
+    <p class="lead">See where your product shows up in a video</p>
     <figure class="player" id="player" data-format="integration" aria-label="Example video showing where a sponsor appears">
+      <div class="title"><strong>Build an AI research agent in 20 minutes</strong><span>Example video</span></div>
       <div class="screen" aria-hidden="true">
         <div class="pane code"><b>agent.py</b>
 
@@ -162,12 +181,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     <i>return</i> notes
 
 <i>print</i>(run("what changed?"))</div>
-        <div class="pane product"><div><strong>Your product</strong><span id="inframe">Used on screen, in the creator's own words.</span></div>
-          <svg viewBox="209 182 836 836" fill="#1F7A4D"><path d="M984 424A398 398 0 1 0 1024.7 585H885L767 703H865.7A260 260 0 1 1 818.4 424Z"/><path d="M620 771L450 601L527.8 523.2L620 615.4L757.4 478H913Z"/></svg></div>
+        <div class="pane product"><div><em>Sponsored segment</em><strong>Your product</strong><span id="inframe">Used on screen, in the creator's own words.</span></div></div>
+        <div class="cam"><svg viewBox="0 0 120 90"><circle cx="60" cy="36" r="17"/><path d="M22 90c2-22 17-32 38-32s36 10 38 32z"/></svg><span>Creator</span></div>
         <div class="lower">This video is sponsored by your product</div>
       </div>
       <div class="bar">
-        <div class="track"><div class="seg" id="seg"></div></div>
+        <div class="row"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><div class="track"><div class="seg" id="seg"></div></div></div>
         <div class="times"><span>0:00</span><b id="when">Sponsored 2:00 to 3:15</b><span>20:00</span></div>
       </div>
     </figure>
