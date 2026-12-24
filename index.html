@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greenlit Creators</title>
+<title>YouTube sponsorships for AI and developer tools | Greenlit Creators</title>
 <meta name="description" content="Greenlit Creators arranges YouTube sponsorships between AI, SaaS and developer tool companies and the creators who teach that audience.">
 <meta name="theme-color" content="#1F7A4D">
 <meta property="og:title" content="Greenlit Creators">
@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Greenlit Creators","url":"https://greenlitcreators.com/","logo":"https://greenlitcreators.com/logo.svg","email":"sushant@greenlitcreators.com","founder":{"@type":"Person","name":"Sushant Sharma"}}</script>
 <style>
 /* Layout idea: a green-lit stage holding one video player; everything below it is quiet paper. */
 :root{
@@ -95,6 +96,32 @@ h1{font-weight:600;font-size:clamp(2.5rem,6.1vw,5rem);line-height:1;letter-spaci
 .pick button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .formats p{max-width:62ch;min-height:3.2em;display:flex;align-items:center}
 
+/* shortlist, packages, brief */
+.intro{margin-top:1.1rem;max-width:60ch;color:var(--muted);font-size:1.1rem}
+.list{margin-top:2.75rem;background:#fff;border:1px solid var(--line);border-radius:.7rem;overflow:hidden}
+.list table{width:100%;border-collapse:collapse;text-align:left}
+.list caption{text-align:left;background:var(--deep);color:#fff;padding:1.1rem 1.5rem;font:600 1.15rem/1.3 var(--display)}
+.list caption span{display:block;font:400 .95rem/1.5 var(--body);color:#B9D3C5}
+.list th,.list td{padding:1.15rem 1.5rem;vertical-align:top;font-weight:400}
+.list thead th{font-size:.92rem;color:var(--muted);padding-block:.8rem}
+.list tbody tr{border-top:1px solid var(--line)}
+.list tbody th strong{display:block;font-weight:600}
+.list tbody th span,.list small{display:block;color:var(--muted);font-size:.95rem;line-height:1.45}
+.packs{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1.25rem;margin-top:2.75rem;align-items:stretch}
+.packs li{border:1px solid var(--line);border-radius:.7rem;padding:1.75rem;background:var(--paper)}
+.packs .best{background:var(--green);border-color:var(--green);color:#fff}
+.packs p{margin-top:.6rem;color:var(--muted)}.packs .best p{color:#E3F3E9}
+.packs .best h3{font-size:1.7rem}
+.white{background:#fff;border-block:1px solid var(--line)}
+.also{display:block;margin-top:1rem;font-weight:500;text-underline-offset:.25em}
+.go-mail{display:none}
+.checks{grid-template-columns:1fr 1fr;gap:2.1rem 2.5rem!important}
+.brief{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem 1.5rem;margin-top:2.25rem;max-width:56rem}
+.brief label{font-weight:600}
+.brief input,.brief select{display:block;width:100%;margin-top:.4rem;min-height:3rem;padding:.7rem .9rem;font:400 1rem/1.4 var(--body);color:var(--ink);background:#fff;border:1.5px solid #fff;border-radius:.4rem}
+.brief .btn{justify-self:start}.brief p{align-self:center;grid-column:span 2;color:#C3DACD;font-size:.95rem}
+.direct{margin-top:3.5rem;padding-top:2rem;border-top:1px solid #2C5A44;color:#C3DACD}
+
 /* paper */
 section{padding-block:clamp(4rem,9vw,7.5rem)}
 h2{font-weight:600;font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.06;letter-spacing:-.025em;max-width:19ch}
@@ -121,21 +148,30 @@ h3{font-weight:600;font-size:1.35rem;line-height:1.25;letter-spacing:-.01em}
 .end h2{max-width:none}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:1.75rem}
 .mail a{font:500 clamp(1.15rem,3.6vw,2.4rem)/1.2 var(--display);letter-spacing:-.02em;color:var(--mint);text-underline-offset:.2em;text-decoration-thickness:2px;overflow-wrap:anywhere}
-.tell{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 4rem;margin-top:3rem;max-width:56rem}
-.tell p{color:#C3DACD}.tell strong{color:#fff;display:block}
 footer{position:relative;margin-top:-1px;background:var(--deep);color:#B9D3C5;font-size:.95rem}
 footer .wrap::before{content:"";flex:1 0 100%;height:1px;background:#2C5A44;margin-bottom:1rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.5rem 2rem}
 @media(max-width:860px){
-  .open,.formats .wrap,.sides .wrap,.faq,.tell{grid-template-columns:minmax(0,1fr)}
+  .open,.formats .wrap,.sides .wrap,.faq{grid-template-columns:minmax(0,1fr)}
   .open p{max-width:46ch}
   .steps{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--line);margin-left:.5rem;gap:2rem}
   .steps li{padding:0 0 0 1.75rem}
   .steps li::before{top:.3rem;left:calc(-.525rem - 2px)}
   .steps .go::after{top:0;bottom:-2rem;left:-3px;right:auto;width:3px;height:auto}
 }
+@media(max-width:860px){
+  .packs,.brief{grid-template-columns:minmax(0,1fr)}
+  .brief p{grid-column:auto}
+  .list thead{position:absolute;left:-999px}
+  .list tbody tr{display:block;padding:1.25rem}
+  .list tbody th,.list tbody td{display:block;padding:0}
+  .list tbody td{margin-top:.7rem}
+  .list td::before{content:attr(data-l);display:block;font-size:.9rem;color:var(--muted)}
+}
 @media(max-width:560px){
   .nav ul{display:none}
+  .go-mail{display:inline-block;padding:.85rem 1rem}
+  .checks{grid-template-columns:minmax(0,1fr)}
   .screen{height:21rem;gap:.6rem}
   [data-format=integration] .screen,[data-format=dedicated] .screen{flex-direction:column}
   .product{width:auto}
@@ -159,12 +195,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     <nav class="nav" aria-label="Main">
       <a class="mark" href="#top" id="top"><svg viewBox="209 182 836 836" fill="#fff" aria-hidden="true"><path d="M984 424A398 398 0 1 0 1024.7 585H885L767 703H865.7A260 260 0 1 1 818.4 424Z"/><path d="M620 771L450 601L527.8 523.2L620 615.4L757.4 478H913Z"/></svg>Greenlit Creators</a>
       <ul><li><a href="#brands">For brands</a></li><li><a href="#creators">For creators</a></li><li><a href="#contact">Contact</a></li></ul>
+      <a class="btn go-mail" href="#contact">Contact</a>
     </nav>
     <div class="open">
       <h1>Put your software in front of people who build with it.</h1>
       <div>
         <p>Greenlit Creators arranges YouTube sponsorships between AI, SaaS and developer tool companies and the creators who teach that audience.</p>
-        <a class="btn" href="#contact">Start with an email</a>
+        <a class="btn" href="#contact">Ask for a shortlist</a>
+        <a class="also" href="#creators">I'm a creator</a>
       </div>
     </div>
     <p class="lead">See where your product shows up in a video</p>
@@ -206,12 +244,53 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 <main id="main">
   <section>
     <div class="wrap">
+      <h2>See the whole deal before you say yes</h2>
+      <p class="intro">Within 3 business days of your email, you get channels that fit your product, each with its recent views, past sponsors and a price sent only to you. Once a creator says yes, you also get their name and a past ad to watch.</p>
+      <div class="list">
+        <table>
+          <caption>Example shortlist<span>Made-up channels, to show what you receive. Each creator's price is sent to you privately.</span></caption>
+          <thead><tr><th scope="col">Channel</th><th scope="col">Typical views</th><th scope="col">Recent sponsors</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Python and AI agents</strong><span>Weekly coding tutorials</span></th><td data-l="Typical views">12,000<small>Last upload 4 days ago</small></td><td data-l="Recent sponsors">A vector database, a cloud host</td></tr>
+            <tr><th scope="row"><strong>AI tools for small teams</strong><span>Reviews and setup guides</span></th><td data-l="Typical views">21,000<small>Last upload 2 days ago</small></td><td data-l="Recent sponsors">A note-taking app</td></tr>
+            <tr><th scope="row"><strong>Self-hosting and DevOps</strong><span>Long, hands-on builds</span></th><td data-l="Typical views">8,000<small>Last upload 6 days ago</small></td><td data-l="Recent sponsors">None in the last 90 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="white">
+    <div class="wrap">
+      <h2>Start with one video, or test three</h2>
+      <ul class="packs">
+        <li><h3>One video</h3><p>One creator and one format. The smallest way to try a channel.</p></li>
+        <li class="best"><h3>Three-video test</h3><p>Three creators around the same time to compare audiences, or one creator over three months so viewers see you more than once.</p><p>You can judge the channel on more than one upload.</p></li>
+        <li><h3>Ongoing</h3><p>Keep the creators that worked and plan the next few months with them.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <h2>How I check a channel</h2>
+      <dl class="checks">
+        <div><dt>Recent views</dt><dd>What a typical recent video gets. One old hit doesn't count.</dd></div>
+        <div><dt>Comments</dt><dd>Whether viewers ask real questions about the tools being shown.</dd></div>
+        <div><dt>Past sponsors</dt><dd>Who has paid for a spot before, and whether a competitor of yours was one of them.</dd></div>
+        <div><dt>Fit</dt><dd>Whether the creator already makes videos about tools like yours, and has posted in the last 30 days.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <h2>Nothing goes live until both sides say yes</h2>
       <ol class="steps">
-        <li><h3>Brief</h3><p>You send the product, who it's for and a budget range.</p></li>
-        <li><h3>Shortlist</h3><p>You get channels that fit, with recent view counts and past sponsors.</p></li>
+        <li><h3>Brief</h3><p>You send the product, who it's for and a budget range. A few lines is enough.</p></li>
+        <li><h3>Shortlist</h3><p>Within 3 business days, you get channels that fit, with views, past sponsors and prices.</p></li>
         <li class="go"><h3>Greenlight</h3><p>The creator agrees to the brand, you agree to the creator, and price and dates go in writing.</p></li>
-        <li><h3>Live</h3><p>The creator makes the video and discloses the sponsorship. You get the link.</p></li>
+        <li><h3>Live</h3><p>The creator makes the video and discloses the sponsorship. You get the video, clicks from your own tracked link, and the view count after 7 and 30 days.</p></li>
       </ol>
     </div>
   </section>
@@ -223,7 +302,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <ul>
           <li><strong>One niche</strong><p>AI tools, B2B software and developer tools. Nothing else.</p></li>
           <li><strong>Channels chosen on recent views</strong><p>Subscriber counts can be years old, so the last few uploads count for more.</p></li>
-          <li><strong>The full price up front</strong><p>You see what it costs before you agree to anything.</p></li>
+          <li><strong>The full price up front</strong><p>Sent to you by email: one total for each creator, before you agree to anything.</p></li>
           <li><strong>One person to email</strong><p>The same person handles the brief, the creator and the dates.</p></li>
         </ul>
         <a href="mailto:sushant@greenlitcreators.com?subject=Sponsoring%20a%20creator">Email about a campaign</a>
@@ -231,6 +310,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       <div id="creators">
         <h2>For creators</h2>
         <ul>
+          <li><strong>You keep your full rate</strong><p>Nothing is taken out of what you charge.</p></li>
           <li><strong>No exclusivity</strong><p>Keep your other agencies and your own deals.</p></li>
           <li><strong>You approve every brand</strong><p>You hear the name before the brand hears yours.</p></li>
           <li><strong>No cost to join</strong><p>Greenlit earns only when a deal pays.</p></li>
@@ -248,7 +328,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <div><dt>Who runs this?</dt><dd>I do. I'm Sushant Sharma, and Greenlit Creators is a one-person agency. When you email, I'm the one who answers.</dd></div>
         <div><dt>Where are the case studies?</dt><dd>There aren't any yet. Greenlit started in late 2026, and I'd rather leave the space empty than fill it with borrowed logos. Results will go here once a brand and a creator agree to share them.</dd></div>
         <div><dt>What size are the channels?</dt><dd>Mostly 10,000 to 200,000 subscribers: people who publish tutorials, tool reviews and builds for developers and people who use AI at work.</dd></div>
-        <div><dt>What does a sponsorship cost?</dt><dd>Each creator sets their own rate, and it depends on the format and their usual views. Send a budget range and I'll tell you what it can realistically buy.</dd></div>
+        <div><dt>What does a sponsorship cost?</dt><dd>Each creator sets their own rate, and it depends on the format and their usual views. You always get one full price. Send a budget range and I'll tell you what it can realistically buy.</dd></div>
+        <div><dt>How does payment work?</dt><dd>The amount, the due date and who pays whom are agreed in writing before the creator starts work.</dd></div>
+        <div><dt>Are the creators signed to you?</dt><dd>No. They're independent, and most run their own deals too. I ask each creator about your product before I give you their name, so a channel may show up without one at first.</dd></div>
         <div><dt>Do we need a call?</dt><dd>No. Everything can be done by email, so both sides have it in writing.</dd></div>
       </dl>
     </div>
@@ -256,11 +338,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
   <section class="end" id="contact">
     <div class="wrap">
-      <h2>Tell me what you're working on</h2>
-      <div class="mail"><a href="mailto:sushant@greenlitcreators.com">sushant@greenlitcreators.com</a><button class="btn" type="button" id="copy">Copy address</button></div>
-      <div class="tell">
-        <p><strong>Brands</strong>Send a link to the product, who it's for and a rough budget.</p>
-        <p><strong>Creators</strong>Send a link to your channel, your rates and any brands you won't work with.</p>
+      <h2>Ask for a shortlist</h2>
+      <form class="brief" id="brief">
+        <label for="link">Product link<input id="link" type="text" inputmode="url" autocomplete="url" placeholder="yourproduct.com" required></label>
+        <label for="who">Who it's for<input id="who" type="text" placeholder="Backend developers"></label>
+        <label for="budget">Budget<select id="budget"><option>Not sure yet</option><option>Under $2,000</option><option>$2,000 to $5,000</option><option>$5,000 to $15,000</option><option>Over $15,000</option></select></label>
+        <button class="btn" type="submit">Write the email</button>
+        <p>You hear back within 3 business days. The button opens a filled-in email in your own mail app. This page doesn't save or send anything.</p>
+      </form>
+      <div class="direct">
+        <p>Creators, or anyone who'd rather write it themselves: send a link to your channel or product.</p>
+        <div class="mail"><a href="mailto:sushant@greenlitcreators.com">sushant@greenlitcreators.com</a><button class="btn" type="button" id="copy">Copy address</button></div>
       </div>
     </div>
   </section>
@@ -281,6 +369,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     $('seg').style.left=f.l+'%';$('seg').style.width=f.w+'%';
     $('when').textContent=f.t;$('about').textContent=f.d;if(f.i)$('inframe').textContent=f.i;
   })});
+  $('brief').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(i){return $(i).value.trim()},body='Hi Sushant,\n\nProduct: '+v('link')+'\nWho it\'s for: '+(v('who')||'')+'\nBudget: '+v('budget')+'\n\nCould you send a shortlist?\n';
+    location.href='mailto:sushant@greenlitcreators.com?subject='+encodeURIComponent('Shortlist request')+'&body='+encodeURIComponent(body);
+  });
   $('copy').addEventListener('click',function(){
     var b=this,done=function(t){b.textContent=t;setTimeout(function(){b.textContent='Copy address'},2000)};
     try{navigator.clipboard.writeText('sushant@greenlitcreators.com').then(function(){done('Copied')},function(){done('Select and copy it')})}catch(e){done('Select and copy it')}
