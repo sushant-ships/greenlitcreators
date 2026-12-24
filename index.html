@@ -132,7 +132,7 @@ h1{font-weight:600;font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:1;letter-spa
 .line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #6F9C84}.line:hover{background:#1A4A33}
 .brief label{font-weight:600}
 .brief input,.brief select{display:block;width:100%;margin-top:.4rem;min-height:3rem;padding:.7rem .9rem;font:400 1rem/1.4 var(--body);color:var(--ink);background:#fff;border:1.5px solid #fff;border-radius:.4rem}
-.brief p{margin-top:1rem;max-width:60ch;color:#C3DACD}
+.brief p{min-height:3.2em;margin-top:1rem;max-width:60ch;color:#C3DACD}
 .direct{margin-top:3.5rem;padding-top:2rem;border-top:1px solid #2C5A44;color:#C3DACD}
 
 /* paper */
@@ -203,6 +203,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   .pick{display:grid;grid-template-columns:repeat(3,1fr)}
   .pick button{padding:.85rem .3rem;font-size:.95rem}
   .formats p{min-height:6.5em;align-items:flex-start}
+}
+@media(max-width:560px),(hover:none) and (pointer:coarse){
+  #gmail{display:none}
+  #app{background:#fff;color:var(--deep);box-shadow:none}
+  .brief p{min-height:4.8em}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -365,8 +370,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
           <label for="rate">Your usual rate<input id="rate" type="text" placeholder="For a 60 to 90 second segment"></label>
           <label for="avoid">Brands you won't work with<input id="avoid" type="text" placeholder="Optional"></label>
         </fieldset>
-        <div class="acts"><button class="btn" type="submit">Open in my email</button><button class="btn line" type="button" id="copymsg">Copy message</button></div>
-        <p id="note" role="status">Either button writes the message for you. This page doesn't save or send anything.</p>
+        <div class="acts"><button class="btn" type="submit" id="gmail">Open in Gmail</button><button class="btn line" type="submit" id="app">Use my email app</button><button class="btn line" type="button" id="copymsg">Copy message</button></div>
+        <p id="note" role="status">Each button writes the message for you. This page doesn't save or send anything.</p>
       </form>
       <div class="direct">
         <p>Or write to me yourself:</p>
@@ -408,8 +413,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   }
   $('brief').addEventListener('submit',function(e){
     e.preventDefault();
-    location.href='mailto:'+TO+'?subject='+encodeURIComponent(who==='brand'?'Shortlist request':'Sponsors for my channel')+'&body='+encodeURIComponent(msg());
-    $('note').textContent='If no email opened, use "Copy message" and send it to '+TO+'.';
+    var su=encodeURIComponent(who==='brand'?'Shortlist request':'Sponsors for my channel'),bo=encodeURIComponent(msg());
+    if((!e.submitter||e.submitter.id==='gmail')&&$('gmail').offsetParent){
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+su+'&body='+bo,'_blank','noopener');
+      $('note').textContent='Gmail opens in a new tab with the message filled in. You press send.';
+    }else{
+      location.href='mailto:'+TO+'?subject='+su+'&body='+bo;
+      $('note').textContent='If no email opened, use "Copy message" and send it to '+TO+'.';
+    }
   });
   $('copymsg').addEventListener('click',function(){
     if(!$('brief').reportValidity())return;
