@@ -127,6 +127,7 @@ h1{font-weight:600;font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:1;letter-spa
 .end :focus-visible{outline-color:var(--mint)}
 .brief{margin-top:1.75rem;max-width:60rem}
 .brief fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem 1.5rem}
+.brief #f-brand{grid-template-columns:repeat(4,minmax(0,1fr))}
 .brief fieldset[hidden]{display:none}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 .line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #6F9C84}.line:hover{background:#1A4A33}
@@ -164,6 +165,7 @@ h3{font-weight:600;font-size:1.35rem;line-height:1.25;letter-spacing:-.01em}
 footer{position:relative;margin-top:-1px;background:var(--deep);color:#B9D3C5;font-size:.95rem}
 footer .wrap::before{content:"";flex:1 0 100%;height:1px;background:#2C5A44;margin-bottom:1rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.5rem 2rem}
+@media(max-width:1000px){.brief #f-brand{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
   .open,.formats .wrap,.sides .wrap,.faq{grid-template-columns:minmax(0,1fr)}
   .open p{max-width:46ch}
@@ -175,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 @media(max-width:860px){
   .packs{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .packs .best{grid-row:auto}
-  .brief fieldset{grid-template-columns:minmax(0,1fr)}
+  .brief fieldset,.brief #f-brand{grid-template-columns:minmax(0,1fr)}
   .list thead{position:absolute;left:-999px}
   .list tbody tr{display:block;padding:1.25rem}
   .list tbody th,.list tbody td{display:block;padding:0;width:auto!important}
@@ -342,8 +344,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     <div class="wrap faq">
       <h2>Fair questions</h2>
       <dl>
-        <div><dt>Who runs this?</dt><dd>I do. I'm Sushant Sharma, and this is a one-person agency. I answer every email.</dd></div>
-        <div><dt>Where are the case studies?</dt><dd>There aren't any yet. Greenlit started in late 2026, and I'd rather leave the space empty than fill it with borrowed logos.</dd></div>
+        <div><dt>Who runs this?</dt><dd>I'm Sushant Sharma. I answer every email.</dd></div>
         <div><dt>What size are the channels?</dt><dd>Mostly 10,000 to 200,000 subscribers: tutorials, tool reviews and builds.</dd></div>
         <div><dt>What does it cost?</dt><dd>Each creator sets their own rate. You get one full price per channel, by email, before you agree to anything.</dd></div>
         <div><dt>How does payment work?</dt><dd>The amount, the due date and who pays whom are agreed in writing before the creator starts work.</dd></div>
@@ -363,6 +364,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <fieldset id="f-brand" aria-label="About your product">
           <label for="link">Product link<input id="link" type="text" inputmode="url" autocomplete="url" placeholder="yourproduct.com" required></label>
           <label for="who">Who it's for<input id="who" type="text" placeholder="Backend developers"></label>
+          <label for="goal">What's your goal?<select id="goal"><option>Not sure yet</option><option>Get known</option><option>Get sign-ups or sales</option><option>Get videos to reuse</option></select></label>
           <label for="budget">Budget<select id="budget"><option>Not sure yet</option><option>Under $2,000</option><option>$2,000 to $5,000</option><option>$5,000 to $15,000</option><option>Over $15,000</option></select></label>
         </fieldset>
         <fieldset id="f-creator" aria-label="About your channel" hidden disabled>
@@ -408,7 +410,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   function msg(){
     var v=function(i){return $(i).value.trim()||'Not sure yet'};
     return who==='brand'
-      ?'Hi Sushant,\n\nProduct: '+v('link')+'\nWho it\'s for: '+v('who')+'\nBudget: '+v('budget')+'\n\nCould you send a shortlist?\n'
+      ?'Hi Sushant,\n\nProduct: '+v('link')+'\nWho it\'s for: '+v('who')+'\nGoal: '+v('goal')+'\nBudget: '+v('budget')+'\n\nCould you send a shortlist?\n'
       :'Hi Sushant,\n\nChannel: '+v('chan')+'\nUsual rate: '+v('rate')+'\nBrands I won\'t work with: '+($('avoid').value.trim()||'None')+'\n\nWhich sponsors could fit?\n';
   }
   $('brief').addEventListener('submit',function(e){
