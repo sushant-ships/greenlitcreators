@@ -390,7 +390,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     integration:{l:10,w:6.25,t:'Sponsored 2:00 to 3:15',d:'An integration is a 60 to 90 second segment inside a regular video. The creator shows your product working and links to it.',i:"Used on screen, in the creator's own words."},
     dedicated:{l:0,w:100,t:'Sponsored 0:00 to 20:00',d:'A dedicated video is all about your product: a full build, walkthrough or review, labeled as sponsored.',i:'The subject of the whole video.'}
   };
-  var $=function(i){return document.getElementById(i)},btns=document.querySelectorAll('.pick button');
+  var $=function(i){return document.getElementById(i)},btns=document.querySelectorAll('.pick button[data-f]');
   btns.forEach(function(b){b.addEventListener('click',function(){
     var f=F[b.dataset.f];
     btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
